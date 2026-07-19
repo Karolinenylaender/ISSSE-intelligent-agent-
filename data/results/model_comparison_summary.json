@@ -1,0 +1,86 @@
+[
+  {
+    "evaluation_mode": "multi_model_ensemble",
+    "model_family": "all_models",
+    "n_outputs": 81,
+    "validity_rate": 0.988,
+    "avg_confidence": 0.826,
+    "avg_realism_score": 0.811,
+    "avg_taxonomy_size": 2.1,
+    "avg_ambiguity_score": 0.532,
+    "generation_variability": 0.963,
+    "avg_reproduction_likelihood": 0.792
+  },
+  {
+    "evaluation_mode": "single_model",
+    "model_family": "gemma_2_9b_it",
+    "n_outputs": 81,
+    "validity_rate": 0.667,
+    "avg_confidence": 0.825,
+    "avg_realism_score": 0.772,
+    "avg_taxonomy_size": 2.0,
+    "avg_ambiguity_score": 0.494,
+    "generation_variability": 1.0,
+    "avg_reproduction_likelihood": 0.778
+  },
+  {
+    "evaluation_mode": "single_model",
+    "model_family": "mistral_small_3_1",
+    "n_outputs": 81,
+    "validity_rate": 0.988,
+    "avg_confidence": 0.846,
+    "avg_realism_score": 0.798,
+    "avg_taxonomy_size": 2.0,
+    "avg_ambiguity_score": 0.483,
+    "generation_variability": 0.9,
+    "avg_reproduction_likelihood": 0.807
+  },
+  {
+    "evaluation_mode": "single_model",
+    "model_family": "qwen3_8b",
+    "n_outputs": 81,
+    "validity_rate": 0.617,
+    "avg_confidence": 0.841,
+    "avg_realism_score": 0.806,
+    "avg_taxonomy_size": 2.06,
+    "avg_ambiguity_score": 0.525,
+    "generation_variability": 0.98,
+    "avg_reproduction_likelihood": 0.872
+  },
+  {
+    "evaluation_mode": "single_model_ensemble",
+    "model_family": "gemma_2_9b_it",
+    "n_outputs": 81,
+    "validity_rate": 0.926,
+    "avg_confidence": 0.801,
+    "avg_realism_score": 0.786,
+    "avg_taxonomy_size": 2.053,
+    "avg_ambiguity_score": 0.501,
+    "generation_variability": 0.987,
+    "avg_reproduction_likelihood": 0.739
+  },
+  {
+    "evaluation_mode": "single_model_ensemble",
+    "model_family": "mistral_small_3_1",
+    "n_outputs": 81,
+    "validity_rate": 1.0,
+    "avg_confidence": 0.842,
+    "avg_realism_score": 0.81,
+    "avg_taxonomy_size": 2.012,
+    "avg_ambiguity_score": 0.494,
+    "generation_variability": 0.914,
+    "avg_reproduction_likelihood": 0.772
+  },
+  {
+    "evaluation_mode": "single_model_ensemble",
+    "model_family": "qwen3_8b",
+    "n_outputs": 81,
+    "validity_rate": 0.864,
+    "avg_confidence": 0.839,
+    "avg_realism_score": 0.832,
+    "avg_taxonomy_size": 2.186,
+    "avg_ambiguity_score": 0.567,
+    "generation_variability": 0.986,
+    "avg_reproduction_likelihood": 0.814
+  }
+]

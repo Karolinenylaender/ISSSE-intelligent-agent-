@@ -1,0 +1,8 @@
+evaluation_mode,model_family,n_outputs,validity_rate,avg_confidence,avg_realism_score,avg_taxonomy_size,avg_ambiguity_score,generation_variability,avg_reproduction_likelihood
+multi_model_ensemble,all_models,81,0.988,0.826,0.811,2.1,0.532,0.963,0.792
+single_model,gemma_2_9b_it,81,0.667,0.825,0.772,2.0,0.494,1.0,0.778
+single_model,mistral_small_3_1,81,0.988,0.846,0.798,2.0,0.483,0.9,0.807
+single_model,qwen3_8b,81,0.617,0.841,0.806,2.06,0.525,0.98,0.872
+single_model_ensemble,gemma_2_9b_it,81,0.926,0.801,0.786,2.053,0.501,0.987,0.739
+single_model_ensemble,mistral_small_3_1,81,1.0,0.842,0.81,2.012,0.494,0.914,0.772
+single_model_ensemble,qwen3_8b,81,0.864,0.839,0.832,2.186,0.567,0.986,0.814

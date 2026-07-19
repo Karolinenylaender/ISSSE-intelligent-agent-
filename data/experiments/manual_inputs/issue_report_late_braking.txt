@@ -1,0 +1,5 @@
+Issue report:
+The ego vehicle failed to brake in time when a pedestrian entered the crossing late
+from the right side. The failure was observed under low visibility with possible
+sensor noise or occlusion. Generate a scenario that could reproduce or stress this
+failure mode and explain the uncertainty in the reproduction.

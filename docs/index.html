@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scenario Agent Prototype</title>
+    <link rel="stylesheet" href="styles.css?v=20260718-2" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Uncertainty-aware CPS scenario design</p>
+        <h1>Scenario Agent Prototype</h1>
+        <p>
+          Run locally, upload or write a scenario input, select a model-family profile
+          and evaluation mode, then generate a scenario proposal with uncertainty
+          labels and developer feedback.
+        </p>
+      </section>
+
+      <section class="panel grid">
+        <div>
+          <label for="inputMode">Input type</label>
+          <select id="inputMode">
+            <option value="seed_code">Existing scenario code</option>
+            <option value="nl_request">Natural-language request</option>
+            <option value="issue_report">Issue or bug report</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modelFamily">Model family</label>
+          <select id="modelFamily">
+            <option value="qwen3_8b">Qwen profile</option>
+            <option value="mistral_small_3_1">Mistral profile</option>
+            <option value="gemma_2_9b_it">Gemma profile</option>
+          </select>
+          <small id="modelFamilyHint" class="field-hint"></small>
+        </div>
+
+        <div>
+          <label for="evaluationMode">Evaluation mode</label>
+          <select id="evaluationMode">
+            <option value="single_model">Single model</option>
+            <option value="single_model_ensemble">Same-model ensemble</option>
+            <option value="multi_model_ensemble">All-model ensemble</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="goal">Developer goal</label>
+          <select id="goal">
+            <option value="realism">Improve realism</option>
+            <option value="coverage">Increase test coverage</option>
+            <option value="reproduce_issue">Reproduce an issue</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel compact">
+        Every request uses the fixed structured uncertainty-aware prompt and the selected open-weight model through a locally running Ollama service.
+        If Ollama or the model is unavailable, the request returns an error and no scenario is created.
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <label for="scenarioInput">Scenario input</label>
+          <input id="fileInput" type="file" accept=".txt,.py,.json" />
+        </div>
+        <textarea id="scenarioInput" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="exampleButton" type="button">Load Example</button>
+          <button id="generateButton" type="button">Generate Scenario</button>
+        </div>
+      </section>
+
+      <section class="outputs">
+        <article class="card">
+          <h2>Developer Feedback</h2>
+          <p id="feedback">Generate a scenario to see the natural-language report.</p>
+        </article>
+
+        <article class="card">
+          <h2>Scenario Change</h2>
+          <p id="scenarioChange">Generate a scenario to see what changed.</p>
+        </article>
+
+        <article class="card wide uncertainty-card">
+          <h2>Uncertainty</h2>
+          <p class="hint">
+            These fields summarize how much caution is needed before treating the generated scenario as useful test material.
+          </p>
+          <div class="uncertainty-layout">
+            <div>
+              <div id="uncertaintyTags" class="tags"></div>
+              <dl>
+                <div><dt>Confidence</dt><dd id="confidence">-</dd></div>
+                <div><dt>Realism</dt><dd id="realism">-</dd></div>
+                <div><dt>Coverage</dt><dd id="coverage">-</dd></div>
+                <div><dt>Backend</dt><dd id="backend">-</dd></div>
+              </dl>
+            </div>
+            <div class="field-help">
+              <p><strong>Uncertainty labels:</strong> reasons to be careful, such as ambiguous input, model variation, or uncertain realism.</p>
+              <p><strong>Confidence:</strong> the selected LLM's self-reported confidence in its scenario proposal.</p>
+              <p><strong>Realism:</strong> estimated plausibility of the scenario parameters. It is a screening signal, not simulator validation.</p>
+              <p><strong>Coverage:</strong> the intended test purpose, for example general crossing coverage, perception stress, or issue reproduction.</p>
+              <p><strong>Backend:</strong> the Ollama model that generated the selected output.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <h2>Structured LLM Output</h2>
+          <pre id="structuredOutput">{}</pre>
+        </article>
+
+        <article class="card wide">
+          <h2>Full JSON Record</h2>
+          <pre id="jsonOutput">{}</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js?v=20260718-3"></script>
+  </body>
+</html>

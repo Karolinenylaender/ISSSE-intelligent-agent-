@@ -1,0 +1,4 @@
+Create a realistic autonomous emergency braking scenario at a pedestrian crossing.
+The road is urban, visibility is low because of fog, and the pedestrian enters late.
+The generated scenario should be safety-relevant but still plausible.
+Focus on uncertainty about perception, timing, and realism.

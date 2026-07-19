@@ -1,0 +1,3 @@
+# Python packages only. Ollama is an optional system dependency for real local LLM mode.
+pandas
+numpy
